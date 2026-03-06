@@ -1,0 +1,43 @@
+package test;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.nio.file.*;
+
+public class GraphTest {
+
+    @Test
+    public void testParseGraph() throws Exception {
+
+        Graph g = GraphParser.parseGraph("example/input.dot");
+
+        String output = g.toString();
+
+        String expected =
+                Files.readString(Paths.get("expected/expected.txt"));
+
+        assertEquals(expected.trim(), output.trim());
+    }
+
+    @Test
+    public void testAddNode() {
+
+        Graph g = new Graph();
+
+        g.addNode("a");
+        g.addNode("b");
+
+        assertEquals(2, g.getNodes().size());
+    }
+
+    @Test
+    public void testAddEdge() {
+
+        Graph g = new Graph();
+
+        g.addEdge("a", "b");
+
+        assertEquals(1, g.getEdges().size());
+    }
+}
