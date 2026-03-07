@@ -93,7 +93,7 @@ public class GraphTest {
             .replace("\r\n", "\n")         // normalize Windows line endings
             .trim();                       // remove leading/trailing spaces
 
-        String outputContent = Files.readString(Path.get(outputPath))
+        String outputContent = Files.readString(Paths.get(outputPath))
             .replace("\r\n", "\n")
             .trim();
 
@@ -121,6 +121,7 @@ public class GraphTest {
         assertEquals(e1.hashCode(), e3.hashCode());
     }
 }
+
 
 
 
