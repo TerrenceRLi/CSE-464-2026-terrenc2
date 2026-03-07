@@ -12,12 +12,12 @@ public class GraphTest {
 
         Graph g = GraphParser.parseGraph("example/input.dot");
 
-        String output = g.toString();
+        String output = g.toString().replace("\r\n", "\n").trim();
+        String expected = Files.readString(Paths.get("expected/expected.txt"))
+                       .replace("\r\n", "\n")
+                       .trim();
 
-        String expected =
-                Files.readString(Paths.get("expected/expected.txt"));
-
-        assertEquals(expected.trim(), output.trim());
+        assertEquals(expected, output);
     }
 
     @Test
@@ -41,3 +41,4 @@ public class GraphTest {
         assertEquals(1, g.getEdges().size());
     }
 }
+
