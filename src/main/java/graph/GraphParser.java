@@ -41,9 +41,9 @@ public class GraphParser {
 
         sb.append("digraph G {\n");                // diagram G {
 
-        for (Edge e : graph.getEdges()) {          //   NODEA -> NODEB;
-            sb.append("  ").append(e.src)          //   NODEC -> NODED;
-              .append(" -> ")                      //   ...
+        for (Edge e : graph.getEdges()) {          //     NODEA -> NODEB;
+            sb.append("    ").append(e.src)        //     NODEC -> NODED;
+              .append(" -> ")                      //     ...
               .append(e.dst)
               .append(";\n");
         }
@@ -63,5 +63,6 @@ public class GraphParser {
         pb.start().waitFor();
     }
 }
+
 
 
