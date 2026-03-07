@@ -1,6 +1,9 @@
 package graph;
 
+import java.io.IOException;
+import java.nio.file.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.*;
@@ -48,13 +51,13 @@ public class GraphTest {
 
         String[] nodes1 = {"a", "b", "c"};
         
-        g.addNodes(nodes);
+        g.addNodes(nodes1);
 
         assertEquals(3, g.getNodes().size());
 
         String[] nodes2 = {"a", "d", "b"};
     
-        g.addNodes(nodes);    // duplicated nodes, should be ignored
+        g.addNodes(nodes2);    // duplicated nodes, should be ignored
 
         assertEquals(4, g.getNodes().size());
     }
@@ -76,21 +79,21 @@ public class GraphTest {
 
     @Test
     @DisplayName("Feature 4: output to DOT file test")
-    public void testOutputDOTGraph() {
+    public void testOutputDOTGraph() throws IOException {
         // given an example input file, parse it to a graph object
-        Path inputPath = Paths.get("example/input.dot");
+        String inputPath = "example/input.dot";
         Graph g = GraphParser.parseGraph(inputPath);
 
         // output Graph object g to a dot file
-        Path outputPath = Paths.get("expected/output.dot");
+        String outputPath = "expected/output.dot";
         GraphParser.outputDOTGraph(g, Paths.get(outputPath));
 
         // read both files as strings
-        String inputContent = Files.readString(Paths.get("example/input.dot"))
+        String inputContent = Files.readString(Paths.get(inputPath))
             .replace("\r\n", "\n")         // normalize Windows line endings
             .trim();                       // remove leading/trailing spaces
 
-        String outputContent = Files.readString(outputPath)
+        String outputContent = Files.readString(Path.get(outputPath))
             .replace("\r\n", "\n")
             .trim();
 
@@ -118,6 +121,7 @@ public class GraphTest {
         assertEquals(e1.hashCode(), e3.hashCode());
     }
 }
+
 
 
 
