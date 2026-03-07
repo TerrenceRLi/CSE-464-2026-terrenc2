@@ -1,3 +1,4 @@
-graph/GraphParser.class
+graph/GraphCLI.class
 graph/Edge.class
+graph/GraphParser.class
 graph/Graph.class
