@@ -34,32 +34,34 @@ public class GraphParser {
         return graph;
     }
 
-    // Feature 4
+    // Feature 4: output the imported graph to a DOT file
     public static void outputDOTGraph(Graph graph, String path) throws IOException {
 
         StringBuilder sb = new StringBuilder();
 
-        sb.append("digraph G {\n");
+        sb.append("digraph G {\n");                // diagram G {
 
-        for (Edge e : graph.getEdges()) {
-            sb.append("  ").append(e.src)
-              .append(" -> ")
+        for (Edge e : graph.getEdges()) {          //   NODEA -> NODEB;
+            sb.append("  ").append(e.src)          //   NODEC -> NODED;
+              .append(" -> ")                      //   ...
               .append(e.dst)
               .append(";\n");
         }
 
-        sb.append("}");
+        sb.append("}");                            // }
 
         Files.write(Paths.get(path), sb.toString().getBytes());
     }
 
+    // Feature 4: output the DOT file to graphics
     public static void outputGraphics(String dotFile, String outputFile)
             throws IOException, InterruptedException {
 
-        ProcessBuilder pb = new ProcessBuilder(
-                "dot", "-Tpng", dotFile, "-o", outputFile);
+        // using a separate process to transform the DOT file to png using command "dot -Tpng dotFile -o outputFile"
+        ProcessBuilder pb = new ProcessBuilder("dot", "-Tpng", dotFile, "-o", outputFile);
 
         pb.start().waitFor();
     }
 }
+
 
