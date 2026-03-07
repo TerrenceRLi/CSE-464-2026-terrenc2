@@ -4,6 +4,7 @@ import java.util.*;
 
 public class Graph {
 
+    // use hashsets to make sure no duplicate nodes/edges
     private Set<String> nodes = new HashSet<>();
     private Set<Edge> edges = new HashSet<>();
 
@@ -28,6 +29,7 @@ public class Graph {
         edges.add(edge);
     }
 
+    // getters
     public Set<String> getNodes() {
         return nodes;
     }
@@ -39,20 +41,22 @@ public class Graph {
     // Feature 1 output
     public String toString() {
 
+        // use stringbuilder append instead of string operations for efficiency
         StringBuilder sb = new StringBuilder();
-
-        sb.append("Nodes: ").append(nodes.size()).append("\n");
+        
+        sb.append("Nodes: ").append(nodes.size()).append("\n");              // Nodes: NODES_SIZE
 
         for (String node : nodes) {
-            sb.append(node).append("\n");
-        }
+            sb.append(node).append("\n");                                    // NODEA
+        }                                                                    // ...
 
-        sb.append("\nEdges: ").append(edges.size()).append("\n");
+        sb.append("\nEdges: ").append(edges.size()).append("\n");            // Edges: EDGES_SIZE
 
         for (Edge e : edges) {
-            sb.append(e.src).append(" -> ").append(e.dst).append("\n");
-        }
+            sb.append(e.src).append(" -> ").append(e.dst).append("\n");      // NODEA -> NODE B
+        }                                                                    // ...
 
         return sb.toString();
     }
 }
+
