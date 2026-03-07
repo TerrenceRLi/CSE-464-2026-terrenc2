@@ -1,0 +1,8 @@
+Nodes: 3
+a
+b
+c
+
+Edges: 2
+a -> b
+b -> c
