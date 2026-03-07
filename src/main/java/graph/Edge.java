@@ -12,6 +12,7 @@ public class Edge {
         this.dst = dst;
     }
 
+    // override method for consistency with hashset
     @Override
     public boolean equals(Object o) {
 
@@ -28,10 +29,12 @@ public class Edge {
         return src.equals(edge.src) && dst.equals(edge.dst);
     }
 
+    // override method for consistency with hashset
     @Override
     public int hashCode() {
         // make sure the hash codes are always the same for the same pair of src and dst nodes
         return Objects.hash(src, dst);
     }
 }
+
 
