@@ -86,7 +86,7 @@ public class GraphTest {
 
         // output Graph object g to a dot file
         String outputPath = "expected/output.dot";
-        GraphParser.outputDOTGraph(g, Paths.get(outputPath));
+        GraphParser.outputDOTGraph(g, outputPath);
 
         // read both files as strings
         String inputContent = Files.readString(Paths.get(inputPath))
@@ -121,6 +121,7 @@ public class GraphTest {
         assertEquals(e1.hashCode(), e3.hashCode());
     }
 }
+
 
 
 
