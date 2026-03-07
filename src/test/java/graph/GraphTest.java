@@ -46,13 +46,13 @@ public class GraphTest {
 
         Graph g = new Graph();
 
-        String[] nodes = {"a", "b", "c"};
+        String[] nodes1 = {"a", "b", "c"};
         
         g.addNodes(nodes);
 
         assertEquals(3, g.getNodes().size());
 
-        nodes = {"a", "d", "b"};
+        String[] nodes2 = {"a", "d", "b"};
     
         g.addNodes(nodes);    // duplicated nodes, should be ignored
 
@@ -118,5 +118,6 @@ public class GraphTest {
         assertEquals(e1.hashCode(), e3.hashCode());
     }
 }
+
 
 
