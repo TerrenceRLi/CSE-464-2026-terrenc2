@@ -1,7 +1,6 @@
 digraph G {
     a -> b;
+    b -> c;
     c -> d;
-    a -> c;
-    d -> f;
-    g -> a;
+    d -> a;
 }
