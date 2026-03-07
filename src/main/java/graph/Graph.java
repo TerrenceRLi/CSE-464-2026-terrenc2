@@ -8,37 +8,37 @@ public class Graph {
     private Set<String> nodes = new HashSet<>();
     private Set<Edge> edges = new HashSet<>();
 
-    // Feature 2
+    // public getters
+    public Set<String> getNodes() {return nodes;}
+    public Set<Edge> getEdges() {return edges;}
+    
+    // Feature 2: add one Node
     public void addNode(String label) {
+        // no need for duplicate checks since nodes is a hashset
         nodes.add(label);
     }
 
+    // Feature 2: add one or more Nodes
     public void addNodes(String[] labels) {
+        // no need for duplicate checks since nodes is a hashset
         for (String label : labels) {
             nodes.add(label);
         }
     }
 
-    // Feature 3
+    // Feature 3: add edge
     public void addEdge(String srcLabel, String dstLabel) {
 
+        // no need for duplicate checks since nodes is a hashset
         nodes.add(srcLabel);
         nodes.add(dstLabel);
 
         Edge edge = new Edge(srcLabel, dstLabel);
+        // no need for duplicate checks since edges is a hashset
         edges.add(edge);
     }
 
-    // getters
-    public Set<String> getNodes() {
-        return nodes;
-    }
-
-    public Set<Edge> getEdges() {
-        return edges;
-    }
-
-    // Feature 1 output
+    // Feature 1: output
     public String toString() {
 
         // use stringbuilder append instead of string operations for efficiency
@@ -59,4 +59,5 @@ public class Graph {
         return sb.toString();
     }
 }
+
 
