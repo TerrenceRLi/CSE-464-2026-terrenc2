@@ -1,1 +1,6 @@
+Node: 2
+a
+b
 
+Edge: 1
+a -> b
