@@ -43,6 +43,8 @@ public class GraphCLI {
             System.out.println("4 - Output graph to console");
             System.out.println("5 - Output graph to DOT file");
             System.out.println("6 - Output graph to DOT file and PNG");
+            System.out.println("7 - Output graph (toString) to file");
+            System.out.println("0 - Exit");
             System.out.println("0 - Exit");
             System.out.print("Enter your choice: ");
 
@@ -95,6 +97,13 @@ public class GraphCLI {
                         System.out.println("Graph exported to DOT and PNG files.");
                         break;
 
+                    case "7":
+                        System.out.print("Enter output file path: ");
+                        String outputPath = scanner.nextLine().trim();
+                        graph.outputGraph(outputPath);
+                        System.out.println("Graph exported (toString) to file: " + outputPath);
+                        break;
+                        
                     case "0":
                         System.out.println("Exiting GraphCLI. Goodbye!");
                         scanner.close();
