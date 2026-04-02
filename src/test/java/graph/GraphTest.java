@@ -135,8 +135,8 @@ public class GraphTest {
         g.addEdge("a", "b");
 
         // create temp file paths
-        String dotPath = "expected/test_graph.dot";
-        String pngPath = "expected/test_graph.png";
+        String dotPath = "expected/test_outputGraphics.dot";
+        String pngPath = "expected/test_outputGraphics.png";
         
         // generate DOT file
         GraphParser.outputDOTGraph(g, dotPath);
