@@ -58,6 +58,13 @@ public class Graph {
 
         return sb.toString();
     }
+
+    // Feature 1: output graph (toString) to file
+    public void outputGraph(String filepath) throws IOException {
+        String content = this.toString();
+        // write to file
+        Files.write(Paths.get(filepath), content.getBytes());
+    }
 }
 
 
