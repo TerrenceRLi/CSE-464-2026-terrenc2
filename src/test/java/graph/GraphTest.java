@@ -102,6 +102,30 @@ public class GraphTest {
     }
 
     @Test
+    @DisplayName("Feature 4: output graphics PNG test")
+    public void testOutputGraphics() throws IOException, InterruptedException {
+        // create a simple graph
+        Graph g = new Graph();
+        g.addEdge("a", "b");
+
+        // create temp file paths
+        String dotPath = "expected/test_graph.dot";
+        String pngPath = "expected/test_graph.png";
+        
+        // generate DOT file
+        GraphParser.outputDOTGraph(g, dotPath);
+
+        // generate PNG file
+        GraphParser.outputGraphics(dotPath, pngPath);
+
+        // check if PNG file exists
+        assertTrue(Files.exists(Paths.get(pngPath)));
+
+        // check file is not empty
+        assertTrue(Files.size(Paths.get(pngPath)) > 0);
+    }
+
+    @Test
     @DisplayName("Edge Class test")
     public void testEdges() {
         Edge e1 = new Edge("a", "b");
