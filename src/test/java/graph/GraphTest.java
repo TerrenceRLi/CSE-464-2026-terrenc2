@@ -21,7 +21,7 @@ public class GraphTest {
         String output = g.toString().replace("\r\n", "\n").trim();
 
         // check if the toString work as expected
-        String expected = Files.readString(Paths.get("expected/expected.txt"))
+        String expected = Files.readString(Paths.get("expected/test_outputGraph.txt"))
                        .replace("\r\n", "\n")
                        .trim();
 
@@ -35,7 +35,9 @@ public class GraphTest {
         Graph g = new Graph();
         g.addNode("a");
         g.addNode("b");
+        g.addNode("c");
         g.addEdge("a", "b");
+        g.addEdge("b", "c");
 
         // output to file
         String outputPath = "expected/test_outputGraph.txt";
