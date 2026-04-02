@@ -29,6 +29,32 @@ public class GraphTest {
     }
 
     @Test
+    @DisplayName("Feature 1: outputGraph to file test")
+    public void testOutputGraph() throws IOException {
+        // create a graph
+        Graph g = new Graph();
+        g.addNode("a");
+        g.addNode("b");
+        g.addEdge("a", "b");
+
+        // output to file
+        String outputPath = "expected/test_outputGraph.txt";
+        g.outputGraph(outputPath);
+
+        // read file content
+        String fileContent = Files.readString(Paths.get(outputPath))
+            .replace("\r\n", "\n")
+            .trim();
+
+        // compare with toString()
+        String expected = g.toString()
+                .replace("\r\n", "\n")
+                .trim();
+
+        assertEquals(expected, fileContent);
+    }
+    
+    @Test
     @DisplayName("Feature 2: add one node test")
     public void testAddNode() {
 
