@@ -111,7 +111,7 @@ public class GraphTest {
         Graph g = GraphParser.parseGraph(inputPath);
 
         // output Graph object g to a dot file
-        String outputPath = "expected/output.dot";
+        String outputPath = "expected/test_outputDOTGraph.dot";
         GraphParser.outputDOTGraph(g, outputPath);
 
         // read both files as strings
