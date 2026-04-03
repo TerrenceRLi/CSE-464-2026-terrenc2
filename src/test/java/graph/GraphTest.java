@@ -11,7 +11,7 @@ import java.nio.file.*;
 public class GraphTest {
 
     @Test
-    @DisplayName("Feature 1: output toString test")
+    @DisplayName("Phase 1 Feature 1: output toString test")
     public void testParseGraph() throws Exception {
 
         // given an example input file, parse it to a graph object
@@ -29,7 +29,7 @@ public class GraphTest {
     }
 
     @Test
-    @DisplayName("Feature 1: outputGraph to file test")
+    @DisplayName("Phase 1 Feature 1: outputGraph to file test")
     public void testOutputGraph() throws IOException {
         // create a graph
         Graph g = new Graph();
@@ -57,7 +57,7 @@ public class GraphTest {
     }
     
     @Test
-    @DisplayName("Feature 2: add one node test")
+    @DisplayName("Phase 1 Feature 2: add one node test")
     public void testAddNode() {
 
         Graph g = new Graph();
@@ -72,7 +72,7 @@ public class GraphTest {
     }
 
     @Test
-    @DisplayName("Feature 2: add one or more nodes test")
+    @DisplayName("Phase 1 Feature 2: add one or more nodes test")
     public void testAddNodes() {
 
         Graph g = new Graph();
@@ -91,7 +91,7 @@ public class GraphTest {
     }
 
     @Test
-    @DisplayName("Feature 3: add one edge test")
+    @DisplayName("Phase 1 Feature 3: add one edge test")
     public void testAddEdge() {
 
         Graph g = new Graph();
@@ -106,7 +106,7 @@ public class GraphTest {
     }
 
     @Test
-    @DisplayName("Feature 4: output to DOT file test")
+    @DisplayName("Phase 1 Feature 4: output to DOT file test")
     public void testOutputDOTGraph() throws IOException {
         // given an example input file, parse it to a graph object
         String inputPath = "example/input.dot";
@@ -130,7 +130,7 @@ public class GraphTest {
     }
 
     @Test
-    @DisplayName("Feature 4: output graphics PNG test")
+    @DisplayName("Phase 1 Feature 4: output graphics PNG test")
     public void testOutputGraphics() throws IOException, InterruptedException {
         // create a simple graph
         Graph g = new Graph();
@@ -154,7 +154,7 @@ public class GraphTest {
     }
 
     @Test
-    @DisplayName("Edge Class test")
+    @DisplayName("Phase 1 Edge Class test")
     public void testEdges() {
         Edge e1 = new Edge("a", "b");
         Edge e2 = new Edge("b", "a");
@@ -171,6 +171,40 @@ public class GraphTest {
         assertTrue(e1.equals(e1));                    // same objects
         assertTrue(e1.equals(e3));                    // same src and dst
         assertEquals(e1.hashCode(), e3.hashCode());
+    }
+
+    @Test
+    @DisplayName("Phase 2: Remove single node test")
+    public void testRemoveSuccess() {
+        Graph g = new Graph();
+
+        g.addNodes("a", "b", "c");
+
+        g.removeNode("a");
+        assertFalse(g.getNodes().contains("a"));
+
+        
+    }
+    
+    @Test
+    @DisplayName("Phase 2: Remove single node")
+    public void testRemoveSuccess() {
+
+        Graph g = new Graph();
+
+        g.addEdge("a", "b");
+        g.addEdge("b", "c");
+        g.addEdge("c", "d");
+
+        // remove edge
+        g.removeEdge("a", "b");
+        assertEquals(2, g.getEdges().size());
+
+        // remove node (should also remove related edges)
+        g.removeNode("b");
+
+        assertFalse(g.getNodes().contains("b"));
+        assertEquals(1, g.getEdges().size()); // only c->d remains
     }
 }
 
