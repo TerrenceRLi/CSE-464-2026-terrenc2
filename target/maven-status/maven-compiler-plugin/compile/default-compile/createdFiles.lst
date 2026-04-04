@@ -1,4 +1,7 @@
+graph/Path.class
 graph/GraphCLI.class
+graph/Algorithm.class
+graph/Graph.class
+graph/Node.class
 graph/Edge.class
 graph/GraphParser.class
-graph/Graph.class
