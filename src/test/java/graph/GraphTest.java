@@ -239,6 +239,71 @@ public class GraphTest {
     }
 
     @Test
+    @DisplayName("Phase 2 BFS: find path from a to d")
+    public void testBFSPathFound1() {
+        // Common test case
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c", "d"});
+        g.addEdge("a", "b");
+        g.addEdge("b", "c");
+        g.addEdge("c", "d");
+
+        Path path = g.GraphSearch(new Node("a"), new Node("d"), Algorithm.BFS);
+        assertNotNull(path);
+        assertEquals("a -> b -> c -> d", path.toString());
+    }
+
+    @Test
+    @DisplayName("Phase 2 BFS: find path from a to c")
+    public void testBFSPathFound2() {
+        // Special test case
+        // For BFS, the path should be a -> c
+        // For DFS, the path should be a -> b -> c
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+        g.addEdge("a", "c");
+        g.addEdge("b", "c");
+
+        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.BFS);
+        assertNotNull(path);
+        assertEquals("a -> c", path.toString());
+    }
+
+    @Test
+    @DisplayName("Phase 2 BFS: source node missing")
+    public void testBFSSourceMissing() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearch(new Node("x"), new Node("b"), Algorithm.BFS);
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 2 BFS: destination unreachable")
+    public void testBFSDestinationUnreachable() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.BFS);
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 2 BFS: source and destination same")
+    public void testBFSSameNode() {
+        Graph g = new Graph();
+        g.addNode("a");
+
+        Path path = g.GraphSearch(new Node("a"), new Node("a"), Algorithm.BFS);
+        assertNotNull(path);
+        assertEquals("a", path.toString());
+    }
+    
+    @Test
     @DisplayName("Phase 2 DFS: find path from a to d")
     public void testDFSPathFound1() {
         // Common test case
@@ -248,7 +313,7 @@ public class GraphTest {
         g.addEdge("b", "c");
         g.addEdge("c", "d");
 
-        Path path = g.GraphSearchDFS(new Node("a"), new Node("d"));
+        Path path = g.GraphSearch(new Node("a"), new Node("d"), Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a -> b -> c -> d", path.toString());
     }
@@ -265,7 +330,7 @@ public class GraphTest {
         h.addEdge("a", "c");
         h.addEdge("b", "c");
 
-        Path path = g.GraphSearchDFS(new Node("a"), new Node("c"));
+        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a -> b -> c", path.toString());
     }
@@ -277,7 +342,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearchDFS(new Node("x"), new Node("b"));
+        Path path = g.GraphSearch(new Node("x"), new Node("b"), Algorithm.DFS);
         assertNull(path);
     }
 
@@ -288,7 +353,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b", "c"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearchDFS(new Node("a"), new Node("c"));
+        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.DFS);
         assertNull(path);
     }
 
@@ -298,7 +363,7 @@ public class GraphTest {
         Graph g = new Graph();
         g.addNode("a");
 
-        Path path = g.GraphSearchDFS(new Node("a"), new Node("a"));
+        Path path = g.GraphSearch(new Node("a"), new Node("a"), Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a", path.toString());
     }
