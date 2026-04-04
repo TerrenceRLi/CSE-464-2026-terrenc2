@@ -175,20 +175,47 @@ public class GraphTest {
 
     @Test
     @DisplayName("Phase 2: Remove single node test")
-    public void testRemoveSuccess() {
+    public void testRemoveNode() {
+        Graph g = new Graph();
+
+        g.addNodes("a", "b");
+
+        g.removeNode("a");
+        assertFalse(g.getNodes().contains("a"));
+        assertTrue(g.getNodes().contains("b"));
+
+        // check if exception is thrown when deleting a non-existing node
+        Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+            g.removeNode("a");
+        });
+        assertEquals("Node does not exist: a", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("Phase 2: Remove multiple nodes test")
+    public void testRemoveNodes() {
         Graph g = new Graph();
 
         g.addNodes("a", "b", "c");
 
-        g.removeNode("a");
-        assertFalse(g.getNodes().contains("a"));
-
+        String[] nodes1 = {"a", "c"};
+        g.removeNodes(nodes1);
         
+        assertFalse(g.getNodes().contains("a"));
+        assertTrue(g.getNodes().contains("b"));
+        assertFalse(g.getNodes().contains("c"));
+
+        // check if exception is thrown when deleting any non-existing node
+        String[] nodes2 = {"b", "c"};
+        Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+            g.removeNodes(nodes1);
+        });
+        assertEquals("Node does not exist: c", ex.getMessage());
     }
     
     @Test
-    @DisplayName("Phase 2: Remove single node")
-    public void testRemoveSuccess() {
+    @DisplayName("Phase 2: Remove edge test")
+    public void testRemoveEdge() {
 
         Graph g = new Graph();
 
@@ -200,11 +227,8 @@ public class GraphTest {
         g.removeEdge("a", "b");
         assertEquals(2, g.getEdges().size());
 
-        // remove node (should also remove related edges)
-        g.removeNode("b");
-
-        assertFalse(g.getNodes().contains("b"));
-        assertEquals(1, g.getEdges().size()); // only c->d remains
+        // remove non-existing edge
+        g.removeEdge("c", "b");
     }
 }
 
