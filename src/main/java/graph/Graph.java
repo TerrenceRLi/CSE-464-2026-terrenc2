@@ -97,15 +97,23 @@ public class Graph {
         edges.remove(edge);
     }
 
+<<<<<<< HEAD
     // Phase 2: BFS Search
     public Path GraphSearch(Node src, Node dst) {
         if (src == null || dst == null) {
             return null;
         }
+=======
+    // Phase 2: DFS Search
+    public Path GraphSearchDFS(Node src, Node dst) {
+        // Return null if source or destination is null
+        if (src == null || dst == null) return null;
+>>>>>>> dfs
 
         String srcLabel = src.getLabel();
         String dstLabel = dst.getLabel();
 
+<<<<<<< HEAD
         if (!nodes.contains(srcLabel) || !nodes.contains(dstLabel)) {
             return null;
         }
@@ -121,24 +129,66 @@ public class Graph {
         while (!queue.isEmpty()) {
             String current = queue.remove();
 
+=======
+        // Return null if either node is not in the graph
+        if (!nodes.contains(srcLabel) || !nodes.contains(dstLabel)) return null;
+
+        // Stack for DFS traversal
+        Stack<String> stack = new Stack<>();
+        // Set to track visited nodes
+        Set<String> visited = new HashSet<>();
+        // Map to track the parent of each node for path reconstruction
+        Map<String, String> parent = new HashMap<>();
+
+        // Start DFS from the source node
+        stack.push(srcLabel);
+        parent.put(srcLabel, null);           // source has no parent
+
+        // DFS loop
+        while (!stack.isEmpty()) {
+            String current = stack.pop();     // get next node from stack
+
+            // Skip if already visited
+            if (visited.contains(current)) continue;
+
+            visited.add(current);             // mark as visited
+
+            // Stop if reached the destination
+>>>>>>> dfs
             if (current.equals(dstLabel)) {
                 break;
             }
 
+<<<<<<< HEAD
             List<String> neighbors = getNeighbors(current);
             for (String next : neighbors) {
                 if (!visited.contains(next)) {
                     visited.add(next);
                     parent.put(next, current);
                     queue.add(next);
+=======
+            // Visit all unvisited neighbors (add to stack)
+            List<String> neighbors = getNeighbors(current);
+            // Reverse the neighbor list before pushing onto the stack
+            Collections.reverse(neighbors);
+            for (String next : neighbors) {
+                if (!visited.contains(next)) {
+                    parent.put(next, current); // record the path
+                    stack.push(next);          // add neighbor to stack
+>>>>>>> dfs
                 }
             }
         }
 
+<<<<<<< HEAD
+=======
+        // Return null if destination never reached
+>>>>>>> dfs
         if (!visited.contains(dstLabel)) {
             return null;
         }
 
+<<<<<<< HEAD
         List<Node> reversed = new ArrayList<>();
         String at = dstLabel;
         while (at != null) {
@@ -147,6 +197,17 @@ public class Graph {
         }
 
         Collections.reverse(reversed);
+=======
+        // Reconstruct path from destination to source using parent map
+        List<Node> reversed = new ArrayList<>();
+        String x = dstLabel;
+        while (x != null) {
+            reversed.add(new Node(x));
+            x = parent.get(x);                 // move to parent
+        }
+        Collections.reverse(reversed);         // Reverse list to get source -> destination order
+
+>>>>>>> dfs
         return new Path(reversed);
     }
 
@@ -154,12 +215,20 @@ public class Graph {
     private List<String> getNeighbors(String srcLabel) {
         List<String> neighbors = new ArrayList<>();
 
+<<<<<<< HEAD
+=======
+        // Check all edges for outgoing edges from srcLabel
+>>>>>>> dfs
         for (Edge e : edges) {
             if (e.src.equals(srcLabel)) {
                 neighbors.add(e.dst);
             }
         }
 
+<<<<<<< HEAD
+=======
+        // Sort neighbors alphabetically
+>>>>>>> dfs
         Collections.sort(neighbors);
         return neighbors;
     }
