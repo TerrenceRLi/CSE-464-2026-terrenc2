@@ -180,11 +180,12 @@ public class GraphTest {
 
         g.addNodes("a", "b");
 
+        // remove node
         g.removeNode("a");
         assertFalse(g.getNodes().contains("a"));
         assertTrue(g.getNodes().contains("b"));
 
-        // check if exception is thrown when deleting a non-existing node
+        // remove non-existing node
         Exception ex = assertThrows(IllegalArgumentException.class, () -> {
             g.removeNode("a");
         });
@@ -198,6 +199,7 @@ public class GraphTest {
 
         g.addNodes("a", "b", "c");
 
+        // remove nodes
         String[] nodes1 = {"a", "c"};
         g.removeNodes(nodes1);
         
@@ -205,7 +207,7 @@ public class GraphTest {
         assertTrue(g.getNodes().contains("b"));
         assertFalse(g.getNodes().contains("c"));
 
-        // check if exception is thrown when deleting any non-existing node
+        // remove non-existing node
         String[] nodes2 = {"b", "c"};
         Exception ex = assertThrows(IllegalArgumentException.class, () -> {
             g.removeNodes(nodes1);
@@ -228,7 +230,10 @@ public class GraphTest {
         assertEquals(2, g.getEdges().size());
 
         // remove non-existing edge
-        g.removeEdge("c", "b");
+        Exception ex = assertThrows(IllegalArgumentException.class, () -> {
+            g.removeEdge("c", "b");
+        });
+        assertEquals("Edge does not exist: c -> b", ex.getMessage());
     }
 }
 
