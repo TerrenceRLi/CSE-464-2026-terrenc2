@@ -1,0 +1,29 @@
+# .github/workflows/ci.yml
+name: Java CI
+
+on:
+  push:
+    branches: [ "main", "bfs", "dfs" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 18
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '18'
+          cache: maven
+
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+
+      - name: Build and test with Maven
+        run: mvn -B package
