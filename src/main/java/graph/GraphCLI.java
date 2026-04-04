@@ -44,7 +44,11 @@ public class GraphCLI {
             System.out.println("5 - Output graph to DOT file");
             System.out.println("6 - Output graph to DOT file and PNG");
             System.out.println("7 - Output graph (toString) to file");
-            System.out.println("0 - Exit");
+            System.out.println("8 - Remove a node");
+            System.out.println("9 - Remove multiple nodes (comma separated)");
+            System.out.println("10 - Remove an edge");
+            System.out.println("11 - Search path (BFS)");
+            System.out.println("12 - Search path (DFS)");
             System.out.println("0 - Exit");
             System.out.print("Enter your choice: ");
 
@@ -103,6 +107,70 @@ public class GraphCLI {
                         graph.outputGraph(outputPath);
                         System.out.println("Graph exported (toString) to file: " + outputPath);
                         break;
+
+                    case "8":
+                        System.out.print("Enter node label to remove: ");
+                        String removeNode = scanner.nextLine().trim();
+                        graph.removeNode(removeNode);
+                        System.out.println("Node removed.");
+                        break;
+
+                    case "9":
+                        System.out.print("Enter nodes to remove (comma separated): ");
+                        String[] removeNodes = scanner.nextLine().split(",");
+                        for (int i = 0; i < removeNodes.length; i++) {
+                            removeNodes[i] = removeNodes[i].trim();
+                        }
+                        graph.removeNodes(removeNodes);
+                        System.out.println("Nodes removed.");
+                        break;
+
+                    case "10":
+                        System.out.print("Enter source node: ");
+                        String rSrc = scanner.nextLine().trim();
+                        System.out.print("Enter destination node: ");
+                        String rDst = scanner.nextLine().trim();
+                        graph.removeEdge(rSrc, rDst);
+                        System.out.println("Edge removed.");
+                        break;
+
+                    case "11":
+                        System.out.print("Enter source node: ");
+                        String bfsSrc = scanner.nextLine().trim();
+                        System.out.print("Enter destination node: ");
+                        String bfsDst = scanner.nextLine().trim();
+
+                        Path bfsPath = graph.GraphSearch(
+                            new Node(bfsSrc),
+                            new Node(bfsDst),
+                            Algorithm.BFS
+                        );
+
+                        if (bfsPath == null) {
+                            System.out.println("No path found.");
+                        } else {
+                            System.out.println("Path found: " + bfsPath);
+                        }
+                        break;
+
+                    case "12":
+                        System.out.print("Enter source node: ");
+                        String dfsSrc = scanner.nextLine().trim();
+                       System.out.print("Enter destination node: ");
+                        String dfsDst = scanner.nextLine().trim();
+
+                        Path dfsPath = graph.GraphSearch(
+                            new Node(dfsSrc),
+                            new Node(dfsDst),
+                            Algorithm.DFS
+                        );
+
+                        if (dfsPath == null) {
+                            System.out.println("No path found.");
+                        } else {
+                            System.out.println("Path found: " + dfsPath);
+                        }
+                        break;
                         
                     case "0":
                         System.out.println("Exiting GraphCLI. Goodbye!");
@@ -113,7 +181,7 @@ public class GraphCLI {
                         System.out.println("Invalid option. Please try again.");
                         break;
                 }
-            } catch (IOException | InterruptedException e) {
+            } catch (IOException | InterruptedException | IllegalArgumentException e) {
                 System.err.println("Error: " + e.getMessage());
             }
         }
