@@ -5,12 +5,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-// Algorithm enum
-public enum Algorithm {
-    BFS,
-    DFS
-}
-
 public class Graph {
 
     // use hashsets to make sure no duplicate nodes/edges
