@@ -178,7 +178,8 @@ public class GraphTest {
     public void testRemoveNode() {
         Graph g = new Graph();
 
-        g.addNodes("a", "b");
+        String[] nodes = {"a", "b"};
+        g.addNodes(nodes);
 
         // remove node
         g.removeNode("a");
@@ -197,7 +198,8 @@ public class GraphTest {
     public void testRemoveNodes() {
         Graph g = new Graph();
 
-        g.addNodes("a", "b", "c");
+        String[] nodes = {"a", "b", "c"};
+        g.addNodes(nodes);
 
         // remove nodes
         String[] nodes1 = {"a", "c"};
