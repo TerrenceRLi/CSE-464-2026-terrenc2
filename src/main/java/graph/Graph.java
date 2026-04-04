@@ -96,6 +96,73 @@ public class Graph {
         
         edges.remove(edge);
     }
+
+    // Phase 2: BFS Search
+    public Path GraphSearch(Node src, Node dst) {
+        if (src == null || dst == null) {
+            return null;
+        }
+
+        String srcLabel = src.getLabel();
+        String dstLabel = dst.getLabel();
+
+        if (!nodes.contains(srcLabel) || !nodes.contains(dstLabel)) {
+            return null;
+        }
+
+        Queue<String> queue = new LinkedList<>();
+        Set<String> visited = new HashSet<>();
+        Map<String, String> parent = new HashMap<>();
+
+        queue.add(srcLabel);
+        visited.add(srcLabel);
+        parent.put(srcLabel, null);
+
+        while (!queue.isEmpty()) {
+            String current = queue.remove();
+
+            if (current.equals(dstLabel)) {
+                break;
+            }
+
+            List<String> neighbors = getNeighbors(current);
+            for (String next : neighbors) {
+                if (!visited.contains(next)) {
+                    visited.add(next);
+                    parent.put(next, current);
+                    queue.add(next);
+                }
+            }
+        }
+
+        if (!visited.contains(dstLabel)) {
+            return null;
+        }
+
+        List<Node> reversed = new ArrayList<>();
+        String at = dstLabel;
+        while (at != null) {
+            reversed.add(new Node(at));
+            at = parent.get(at);
+        }
+
+        Collections.reverse(reversed);
+        return new Path(reversed);
+    }
+
+    // Helper: get neighbors of a node
+    private List<String> getNeighbors(String srcLabel) {
+        List<String> neighbors = new ArrayList<>();
+
+        for (Edge e : edges) {
+            if (e.src.equals(srcLabel)) {
+                neighbors.add(e.dst);
+            }
+        }
+
+        Collections.sort(neighbors);
+        return neighbors;
+    }
 }
 
 
