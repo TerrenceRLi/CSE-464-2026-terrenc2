@@ -212,7 +212,7 @@ public class GraphTest {
         // remove non-existing node
         String[] nodes2 = {"b", "c"};
         Exception ex = assertThrows(IllegalArgumentException.class, () -> {
-            g.removeNodes(nodes1);
+            g.removeNodes(nodes2);
         });
         assertEquals("Node does not exist: c", ex.getMessage());
     }
