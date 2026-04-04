@@ -108,6 +108,15 @@ public class Graph {
         // Return null if either node is not in the graph
         if (!nodes.contains(srcLabel) || !nodes.contains(dstLabel)) return null;
 
+        // Special case: source == destination
+        if (srcLabel.equals(dstLabel)) {
+            if (!nodes.contains(srcLabel)) return null;
+
+            List<Node> single = new ArrayList<>();
+            single.add(new Node(srcLabel));
+            return new Path(single);
+        }
+
         // Set to track visited nodes
         Set<String> visited = new HashSet<>();
         // Map to track the parent of each node for path reconstruction
