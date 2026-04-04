@@ -237,6 +237,53 @@ public class GraphTest {
         });
         assertEquals("Edge does not exist: c -> b", ex.getMessage());
     }
+
+    @Test
+    @DisplayName("Phase 2 DFS: find path from a to d")
+    public void testDFSPathFound() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c", "d"});
+        g.addEdge("a", "b");
+        g.addEdge("b", "c");
+        g.addEdge("c", "d");
+
+        Path path = g.GraphSearchDFS(new Node("a"), new Node("d"));
+        assertNotNull(path);
+        assertEquals("a -> b -> c -> d", path.toString());
+    }
+
+    @Test
+    @DisplayName("Phase 2 DFS: source node missing")
+    public void testDFSSourceMissing() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearchDFS(new Node("x"), new Node("b"));
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 2 DFS: destination unreachable")
+    public void testDFSDestinationUnreachable() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearchDFS(new Node("a"), new Node("c"));
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 2 DFS: source and destination same")
+    public void testDFSSameNode() {
+        Graph g = new Graph();
+        g.addNode("a");
+
+        Path path = g.GraphSearchDFS(new Node("a"), new Node("a"));
+        assertNotNull(path);
+        assertEquals("a", path.toString());
+    }
 }
 
 
