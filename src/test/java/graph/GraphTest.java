@@ -240,7 +240,8 @@ public class GraphTest {
 
     @Test
     @DisplayName("Phase 2 DFS: find path from a to d")
-    public void testDFSPathFound() {
+    public void testDFSPathFound1() {
+        // Common test case
         Graph g = new Graph();
         g.addNodes(new String[]{"a", "b", "c", "d"});
         g.addEdge("a", "b");
@@ -250,6 +251,23 @@ public class GraphTest {
         Path path = g.GraphSearchDFS(new Node("a"), new Node("d"));
         assertNotNull(path);
         assertEquals("a -> b -> c -> d", path.toString());
+    }
+
+    @Test
+    @DisplayName("Phase 2 DFS: find path from a to c")
+    public void testDFSPathFound2() {
+        // Special test case
+        // For BFS, the path should be a -> c
+        // For DFS, the path should be a -> b -> c
+        Graph h = new Graph();
+        h.addNodes(new String[]{"a", "b", "c"});
+        h.addEdge("a", "b");
+        h.addEdge("a", "c");
+        h.addEdge("b", "c");
+
+        Path path = g.GraphSearchDFS(new Node("a"), new Node("c"));
+        assertNotNull(path);
+        assertEquals("a -> b -> c", path.toString());
     }
 
     @Test
