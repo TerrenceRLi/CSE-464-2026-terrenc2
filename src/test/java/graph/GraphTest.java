@@ -324,11 +324,11 @@ public class GraphTest {
         // Special test case
         // For BFS, the path should be a -> c
         // For DFS, the path should be a -> b -> c
-        Graph h = new Graph();
-        h.addNodes(new String[]{"a", "b", "c"});
-        h.addEdge("a", "b");
-        h.addEdge("a", "c");
-        h.addEdge("b", "c");
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+        g.addEdge("a", "c");
+        g.addEdge("b", "c");
 
         Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.DFS);
         assertNotNull(path);
