@@ -160,6 +160,22 @@ public class GraphCLI {
                             System.out.println("Path found: " + dfsPath);
                         }
                         break;
+
+                    case "13":
+                        System.out.print("Enter source node: ");
+                        String rwSrc = scanner.nextLine().trim();
+                        System.out.print("Enter destination node: ");
+                        String rwDst = scanner.nextLine().trim();
+
+                        System.out.println("random testing");
+                        Path rwPath = graph.GraphSearch(rwSrc, rwDst, Algorithm.RANDOM_WALK);
+                        
+                        if (rwPath == null) {
+                            System.out.println("No path found.");
+                        } else {
+                            System.out.println("Path found: " + rwPath);
+                        }
+                        break;
                         
                     case "0":
                         System.out.println("Exiting GraphCLI. Goodbye!");
