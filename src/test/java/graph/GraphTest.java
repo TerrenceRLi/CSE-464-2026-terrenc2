@@ -248,7 +248,7 @@ public class GraphTest {
         g.addEdge("b", "c");
         g.addEdge("c", "d");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("d"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "d", Algorithm.BFS);
         assertNotNull(path);
         assertEquals("a -> b -> c -> d", path.toString());
     }
@@ -265,7 +265,7 @@ public class GraphTest {
         g.addEdge("a", "c");
         g.addEdge("b", "c");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.BFS);
         assertNotNull(path);
         assertEquals("a -> c", path.toString());
     }
@@ -277,7 +277,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("x"), new Node("b"), Algorithm.BFS);
+        Path path = g.GraphSearch("x", "b", Algorithm.BFS);
         assertNull(path);
     }
 
@@ -288,7 +288,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b", "c"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.BFS);
         assertNull(path);
     }
 
@@ -298,7 +298,7 @@ public class GraphTest {
         Graph g = new Graph();
         g.addNode("a");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("a"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "a", Algorithm.BFS);
         assertNotNull(path);
         assertEquals("a", path.toString());
     }
@@ -313,7 +313,7 @@ public class GraphTest {
         g.addEdge("b", "c");
         g.addEdge("c", "d");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("d"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "d", Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a -> b -> c -> d", path.toString());
     }
@@ -330,7 +330,7 @@ public class GraphTest {
         g.addEdge("a", "c");
         g.addEdge("b", "c");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a -> b -> c", path.toString());
     }
@@ -342,7 +342,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("x"), new Node("b"), Algorithm.DFS);
+        Path path = g.GraphSearch("x", "b", Algorithm.DFS);
         assertNull(path);
     }
 
@@ -353,7 +353,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b", "c"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.DFS);
         assertNull(path);
     }
 
@@ -363,7 +363,7 @@ public class GraphTest {
         Graph g = new Graph();
         g.addNode("a");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("a"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "a", Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a", path.toString());
     }
