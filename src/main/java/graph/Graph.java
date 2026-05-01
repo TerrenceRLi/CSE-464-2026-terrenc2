@@ -119,7 +119,7 @@ public class Graph {
     }
     
     // Helper: get neighbors of a node
-    private List<String> getNeighbors(String srcLabel) {
+    public List<String> getNeighbors(String srcLabel) {
         List<String> neighbors = new ArrayList<>();
         for (Edge e : edges) {
             if (e.src.equals(srcLabel)) neighbors.add(e.dst);
