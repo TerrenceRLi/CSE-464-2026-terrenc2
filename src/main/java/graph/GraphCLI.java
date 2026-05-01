@@ -141,8 +141,8 @@ public class GraphCLI {
                         String bfsDst = scanner.nextLine().trim();
 
                         Path bfsPath = graph.GraphSearch(
-                            new Node(bfsSrc),
-                            new Node(bfsDst),
+                            bfsSrc,
+                            bfsDst,
                             Algorithm.BFS
                         );
 
@@ -160,8 +160,8 @@ public class GraphCLI {
                         String dfsDst = scanner.nextLine().trim();
 
                         Path dfsPath = graph.GraphSearch(
-                            new Node(dfsSrc),
-                            new Node(dfsDst),
+                            dfsSrc,
+                            dfsDst,
                             Algorithm.DFS
                         );
 
