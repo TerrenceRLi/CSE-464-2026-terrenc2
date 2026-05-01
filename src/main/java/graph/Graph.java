@@ -169,9 +169,9 @@ public class Graph {
                 if (current.equals(dstLabel)) break;
 
                 // Visit all unvisited neighbors (add to stack)
-                List<String> neighbors = getNeighbors(current);
-                Collections.reverse(neighbors); // preserve order
-                for (String next : neighbors) {
+                List<String> reversedNeighbors = getNeighbors(current);
+                Collections.reverse(reversedNeighbors);     // preserve order for stack pushing
+                for (String next : reversedNeighbors) {
                     if (!visited.contains(next)) {
                         parent.put(next, current);    // record the path
                         stack.push(next);             // add neighbor to stack
