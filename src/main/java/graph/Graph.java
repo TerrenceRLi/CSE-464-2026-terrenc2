@@ -130,20 +130,6 @@ public class Graph {
         Collections.sort(neighbors);
         return neighbors;
     }
-
-    // Helper: Reconstruct path from destination to source using the parent map
-    private Path reconstructPath(Map<String, String> parent, String dstLabel) {
-        List<Node> pathNodes = new ArrayList<>();
-        String at = dstLabel;
-        
-        while (at != null) {
-            pathNodes.add(new Node(at));
-            at = parent.get(at);           // move to parent
-        }
-        
-        Collections.reverse(pathNodes);    // Reverse list
-        return new Path(pathNodes);
-    }
 }
 
 
