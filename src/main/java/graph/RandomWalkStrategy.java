@@ -9,19 +9,19 @@ public class RandomWalkStrategy extends SearchStrategy {
     private Random random = new Random();
 
     @Override
-    protected void addNode(String node) {
+    protected void storeNode(String node) {
         this.nextNode = node;
     }
 
     @Override
-    protected String removeNode() {
+    protected String getNextNode() {
         String nodeToProcess = this.nextNode;
         this.nextNode = null; // Clear it out once grabbed
         return nodeToProcess;
     }
 
     @Override
-    protected boolean hasNodes() {
+    protected boolean hasMoreNodes() {
         return this.nextNode != null;
     }
 
@@ -50,6 +50,6 @@ public class RandomWalkStrategy extends SearchStrategy {
 
         // Record the path and queue up the next step
         parent.put(chosenNeighbor, current);
-        addNode(chosenNeighbor);
+        storeNode(chosenNeighbor);
     }
 }
