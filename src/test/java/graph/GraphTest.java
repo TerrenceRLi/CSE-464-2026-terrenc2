@@ -367,6 +367,73 @@ public class GraphTest {
         assertNotNull(path);
         assertEquals("a", path.toString());
     }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: find path from a to d")
+    public void testRandomWalkPathFound1() {
+        // Common test case
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c", "d"});
+        g.addEdge("a", "b");
+        g.addEdge("b", "c");
+        g.addEdge("c", "d");
+
+        Path path = g.GraphSearch("a", "d", Algorithm.RANDOM_WALK);
+        assertNotNull(path);
+        assertEquals("a -> b -> c -> d", path.toString());
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: find path from a to c (Branching)")
+    public void testRandomWalkPathFound2() {
+        // Special test case
+        // Because of randomness, the path could be "a -> c" OR "a -> b -> c".
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+        g.addEdge("a", "c");
+        g.addEdge("b", "c");
+
+        Path path = g.GraphSearch("a", "c", Algorithm.RANDOM_WALK);
+        assertNotNull(path);
+        
+        String result = path.toString();
+        assertTrue(result.equals("a -> c") || result.equals("a -> b -> c"), 
+            "Path should be one of the valid random routes, but was: " + result);
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: source node missing")
+    public void testRandomWalkSourceMissing() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearch("x", "b", Algorithm.RANDOM_WALK);
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: destination unreachable")
+    public void testRandomWalkDestinationUnreachable() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearch("a", "c", Algorithm.RANDOM_WALK);
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: source and destination same")
+    public void testRandomWalkSameNode() {
+        Graph g = new Graph();
+        g.addNode("a");
+
+        Path path = g.GraphSearch("a", "a", Algorithm.RANDOM_WALK);
+        assertNotNull(path);
+        assertEquals("a", path.toString());
+    }
 }
 
 
