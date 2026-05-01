@@ -96,95 +96,28 @@ public class Graph {
     }
 
     // Phase 2: unified search method
-    // Phase 3: refine signature to take src and dst as strings
+    // Phase 3: use strategy patterns
     public Path GraphSearch(String src, String dst, Algorithm algo) {
-        // Return null if source or destination is null
         if (src == null || dst == null) return null;
+        if (!nodes.contains(src) || !nodes.contains(dst)) return null;
 
-        String srcLabel = src;
-        String dstLabel = dst;
-
-        // Return null if either node is not in the graph
-        if (!nodes.contains(srcLabel) || !nodes.contains(dstLabel)) return null;
-
-        // Special case: source == destination
-        if (srcLabel.equals(dstLabel)) {
-            if (!nodes.contains(srcLabel)) return null;
-
-            List<Node> single = new ArrayList<>();
-            single.add(new Node(srcLabel));
-            return new Path(single);
+        // Factory logic to choose the Strategy
+        SearchStrategy strategy;
+        switch (algo) {
+            case BFS:
+                strategy = new BFSStrategy();
+                break;
+            case DFS:
+                strategy = new DFSStrategy();
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown algorithm");
         }
 
-        // Set to track visited nodes
-        Set<String> visited = new HashSet<>();
-        // Map to track the parent of each node for path reconstruction
-        Map<String, String> parent = new HashMap<>();
-        // source has no parent
-        parent.put(srcLabel, null);
-
-        // Breath First Search
-        if (algo == Algorithm.BFS) {
-            // Start BFS from the source node
-            Queue<String> queue = new LinkedList<>();
-            // Start BFS from the source node
-            queue.add(srcLabel);
-            
-            // BFS loop
-            while (!queue.isEmpty()) {
-                String current = queue.remove();    // get next node from queue
-
-                // Stop if reached the destination
-                if (current.equals(dstLabel)) break;
-
-                // Visit all unvisited neighbors
-                for (String next : getNeighbors(current)) {
-                    if (!visited.contains(next)) {
-                        visited.add(next);          // mark as visited
-                        parent.put(next, current);  // record the path
-                        queue.add(next);            // add neighbor to queue
-                    }
-                }
-            }
-            
-        // Depth First Algorithm
-        } else if (algo == Algorithm.DFS) {
-            // Stack for DFS traversal
-            Stack<String> stack = new Stack<>();
-            // Start DFS from the source node
-            stack.push(srcLabel);
-
-            // DFS loop
-            while (!stack.isEmpty()) {
-                String current = stack.pop();        // get next node from stack
-
-                // Skip if already visited
-                if (visited.contains(current)) continue;
-                
-                visited.add(current);                // mark as visited
-
-                // Stop if reached the destination
-                if (current.equals(dstLabel)) break;
-
-                // Visit all unvisited neighbors (add to stack)
-                List<String> reversedNeighbors = getNeighbors(current);
-                Collections.reverse(reversedNeighbors);     // preserve order for stack pushing
-                for (String next : reversedNeighbors) {
-                    if (!visited.contains(next)) {
-                        parent.put(next, current);    // record the path
-                        stack.push(next);             // add neighbor to stack
-                    }
-                }
-            }
-        }
-
-        // Return null if destination never reached
-        if (!visited.contains(dstLabel)) return null;
-
-        // Build and return the final Path
-        return reconstructPath(parent, dstLabel);
+        // Execute the chosen strategy
+        return strategy.search(this, src, dst);
     }
-
+    
     // Helper: get neighbors of a node
     private List<String> getNeighbors(String srcLabel) {
         List<String> neighbors = new ArrayList<>();
