@@ -207,6 +207,7 @@ public class GraphCLI {
         System.out.println("10 - Remove an edge");
         System.out.println("11 - Search path (BFS)");
         System.out.println("12 - Search path (DFS)");
+        System.out.println("13 - Search path (Random Walk)");
         System.out.println("0 - Exit");
         System.out.print("Enter your choice: ");
     }
