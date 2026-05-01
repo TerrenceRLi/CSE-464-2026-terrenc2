@@ -23,10 +23,8 @@ public class Graph {
 
     // Phase 1 Feature 2: add one or more Nodes
     public void addNodes(String[] labels) {
-        // no need for duplicate checks since nodes is a hashset
-        for (String label : labels) {
-            nodes.add(label);
-        }
+        // Use Java's built-in Collections API instead of a manual for-loop
+        nodes.addAll(Arrays.asList(labels));
     }
 
     // Phase 1 Feature 3: add edge
@@ -96,111 +94,41 @@ public class Graph {
         
         edges.remove(edge);
     }
-
-    // Phase 2: unified search method
-    public Path GraphSearch(Node src, Node dst, Algorithm algo) {
-        // Return null if source or destination is null
-        if (src == null || dst == null) return null;
-
-        String srcLabel = src.getLabel();
-        String dstLabel = dst.getLabel();
-
-        // Return null if either node is not in the graph
-        if (!nodes.contains(srcLabel) || !nodes.contains(dstLabel)) return null;
-
-        // Special case: source == destination
-        if (srcLabel.equals(dstLabel)) {
-            if (!nodes.contains(srcLabel)) return null;
-
-            List<Node> single = new ArrayList<>();
-            single.add(new Node(srcLabel));
-            return new Path(single);
-        }
-
-        // Set to track visited nodes
-        Set<String> visited = new HashSet<>();
-        // Map to track the parent of each node for path reconstruction
-        Map<String, String> parent = new HashMap<>();
-        // source has no parent
-        parent.put(srcLabel, null);
-
-        // Breath First Search
-        if (algo == Algorithm.BFS) {
-            // Start BFS from the source node
-            Queue<String> queue = new LinkedList<>();
-            // Start BFS from the source node
-            queue.add(srcLabel);
-            
-            // BFS loop
-            while (!queue.isEmpty()) {
-                String current = queue.remove();    // get next node from queue
-
-                // Stop if reached the destination
-                if (current.equals(dstLabel)) break;
-
-                // Visit all unvisited neighbors
-                for (String next : getNeighbors(current)) {
-                    if (!visited.contains(next)) {
-                        visited.add(next);          // mark as visited
-                        parent.put(next, current);  // record the path
-                        queue.add(next);            // add neighbor to queue
-                    }
-                }
-            }
-            
-        // Depth First Algorithm
-        } else if (algo == Algorithm.DFS) {
-            // Stack for DFS traversal
-            Stack<String> stack = new Stack<>();
-            // Start DFS from the source node
-            stack.push(srcLabel);
-
-            // DFS loop
-            while (!stack.isEmpty()) {
-                String current = stack.pop();        // get next node from stack
-
-                // Skip if already visited
-                if (visited.contains(current)) continue;
-                
-                visited.add(current);                // mark as visited
-
-                // Stop if reached the destination
-                if (current.equals(dstLabel)) break;
-
-                // Visit all unvisited neighbors (add to stack)
-                List<String> neighbors = getNeighbors(current);
-                Collections.reverse(neighbors); // preserve order
-                for (String next : neighbors) {
-                    if (!visited.contains(next)) {
-                        parent.put(next, current);    // record the path
-                        stack.push(next);             // add neighbor to stack
-                    }
-                }
-            }
-        }
-
-        // Return null if destination never reached
-        if (!visited.contains(dstLabel)) return null;
-
-        // Reconstruct path from destination to source with recorded hashmap parent
-        List<Node> pathNodes = new ArrayList<>();
-        String at = dstLabel;
-        while (at != null) {
-            pathNodes.add(new Node(at));
-            at = parent.get(at);           // move to parent
-        }
-        Collections.reverse(pathNodes);    // Reverse list
-        return new Path(pathNodes);
-    }
-
-    // Helper: get neighbors of a node
-    private List<String> getNeighbors(String srcLabel) {
+  
+    // Get neighbors of a node
+    public List<String> getNeighbors(String srcLabel) {
         List<String> neighbors = new ArrayList<>();
         for (Edge e : edges) {
             if (e.src.equals(srcLabel)) neighbors.add(e.dst);
         }
         Collections.sort(neighbors);
         return neighbors;
+    }
+
+    // Phase 2: unified search method
+    // Phase 3: use strategy patterns
+    public Path GraphSearch(String src, String dst, Algorithm algo) {
+        if (src == null || dst == null) return null;
+        if (!nodes.contains(src) || !nodes.contains(dst)) return null;
+
+        // Factory logic to choose the Strategy
+        SearchStrategy strategy;
+        switch (algo) {
+            case BFS:
+                strategy = new BFSStrategy();
+                break;
+            case DFS:
+                strategy = new DFSStrategy();
+                break;
+            case RANDOM_WALK:
+                strategy = new RandomWalkStrategy();
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown algorithm");
+        }
+
+        // Execute the chosen strategy
+        return strategy.search(this, src, dst);
     }
 }
 

@@ -1,5 +1,6 @@
 package graph;
 
+import java.util.*;
 import java.io.IOException;
 import java.nio.file.*;
 import org.junit.jupiter.api.Test;
@@ -174,6 +175,68 @@ public class GraphTest {
     }
 
     @Test
+    @DisplayName("Phase 1 Node Class test")
+    public void testNodes() {
+        Node n1 = new Node("a");
+        Node n2 = new Node("b");
+        Node n3 = new Node("a");
+
+        // Basic method tests
+        assertEquals("a", n1.getLabel());
+        assertEquals("a", n1.toString());
+
+        // Inequality tests
+        assertFalse(n1.equals(null));                 // null object
+        assertFalse(n1.equals("not a node"));         // non-Node object
+        assertFalse(n1.equals(n2));                   // unequal labels
+        assertNotEquals(n1.hashCode(), n2.hashCode());
+
+        // Equality tests
+        assertTrue(n1.equals(n1));                    // same objects
+        assertTrue(n1.equals(n3));                    // same labels
+        assertEquals(n1.hashCode(), n3.hashCode());
+    }
+
+    @Test
+    @DisplayName("Phase 2 Path Class test")
+    public void testPaths() {
+        Node n1 = new Node("a");
+        Node n2 = new Node("b");
+        Node n3 = new Node("c");
+
+        List<Node> list1 = Arrays.asList(n1, n2);
+        List<Node> list2 = Arrays.asList(n1, n2);
+        List<Node> list3 = Arrays.asList(n1, n3);
+        List<Node> emptyList = new ArrayList<>();
+
+        Path p1 = new Path(list1);
+        Path p2 = new Path(list3);
+        Path p3 = new Path(list2);
+        Path pEmpty = new Path(emptyList);
+
+        // Basic method tests
+        assertEquals(list1, p1.getNodes());
+        assertEquals("a -> b", p1.toString());
+        assertEquals("", pEmpty.toString());
+
+        // Inequality tests
+        assertFalse(p1.equals(null));                 // null object
+        assertFalse(p1.equals("not a path"));         // non-Path object
+        assertFalse(p1.equals(p2));                   // unequal node lists
+        assertNotEquals(p1.hashCode(), p2.hashCode());
+
+        // Equality tests
+        assertTrue(p1.equals(p1));                    // same objects
+        assertTrue(p1.equals(p3));                    // same node lists
+        assertEquals(p1.hashCode(), p3.hashCode());
+        
+        // Immutability test: Ensure getNodes() returns a read-only list
+        assertThrows(UnsupportedOperationException.class, () -> {
+            p1.getNodes().add(new Node("d"));
+        });
+    }
+
+    @Test
     @DisplayName("Phase 2: Remove single node test")
     public void testRemoveNode() {
         Graph g = new Graph();
@@ -248,7 +311,7 @@ public class GraphTest {
         g.addEdge("b", "c");
         g.addEdge("c", "d");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("d"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "d", Algorithm.BFS);
         assertNotNull(path);
         assertEquals("a -> b -> c -> d", path.toString());
     }
@@ -265,7 +328,7 @@ public class GraphTest {
         g.addEdge("a", "c");
         g.addEdge("b", "c");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.BFS);
         assertNotNull(path);
         assertEquals("a -> c", path.toString());
     }
@@ -277,7 +340,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("x"), new Node("b"), Algorithm.BFS);
+        Path path = g.GraphSearch("x", "b", Algorithm.BFS);
         assertNull(path);
     }
 
@@ -288,7 +351,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b", "c"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.BFS);
         assertNull(path);
     }
 
@@ -298,7 +361,7 @@ public class GraphTest {
         Graph g = new Graph();
         g.addNode("a");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("a"), Algorithm.BFS);
+        Path path = g.GraphSearch("a", "a", Algorithm.BFS);
         assertNotNull(path);
         assertEquals("a", path.toString());
     }
@@ -313,7 +376,7 @@ public class GraphTest {
         g.addEdge("b", "c");
         g.addEdge("c", "d");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("d"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "d", Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a -> b -> c -> d", path.toString());
     }
@@ -330,7 +393,7 @@ public class GraphTest {
         g.addEdge("a", "c");
         g.addEdge("b", "c");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.DFS);
         assertNotNull(path);
         assertEquals("a -> b -> c", path.toString());
     }
@@ -342,7 +405,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("x"), new Node("b"), Algorithm.DFS);
+        Path path = g.GraphSearch("x", "b", Algorithm.DFS);
         assertNull(path);
     }
 
@@ -353,7 +416,7 @@ public class GraphTest {
         g.addNodes(new String[]{"a", "b", "c"});
         g.addEdge("a", "b");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("c"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "c", Algorithm.DFS);
         assertNull(path);
     }
 
@@ -363,7 +426,74 @@ public class GraphTest {
         Graph g = new Graph();
         g.addNode("a");
 
-        Path path = g.GraphSearch(new Node("a"), new Node("a"), Algorithm.DFS);
+        Path path = g.GraphSearch("a", "a", Algorithm.DFS);
+        assertNotNull(path);
+        assertEquals("a", path.toString());
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: find path from a to d")
+    public void testRandomWalkPathFound1() {
+        // Common test case
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c", "d"});
+        g.addEdge("a", "b");
+        g.addEdge("b", "c");
+        g.addEdge("c", "d");
+
+        Path path = g.GraphSearch("a", "d", Algorithm.RANDOM_WALK);
+        assertNotNull(path);
+        assertEquals("a -> b -> c -> d", path.toString());
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: find path from a to c (Branching)")
+    public void testRandomWalkPathFound2() {
+        // Special test case
+        // Because of randomness, the path could be "a -> c" OR "a -> b -> c".
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+        g.addEdge("a", "c");
+        g.addEdge("b", "c");
+
+        Path path = g.GraphSearch("a", "c", Algorithm.RANDOM_WALK);
+        assertNotNull(path);
+        
+        String result = path.toString();
+        assertTrue(result.equals("a -> c") || result.equals("a -> b -> c"), 
+            "Path should be one of the valid random routes, but was: " + result);
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: source node missing")
+    public void testRandomWalkSourceMissing() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearch("x", "b", Algorithm.RANDOM_WALK);
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: destination unreachable")
+    public void testRandomWalkDestinationUnreachable() {
+        Graph g = new Graph();
+        g.addNodes(new String[]{"a", "b", "c"});
+        g.addEdge("a", "b");
+
+        Path path = g.GraphSearch("a", "c", Algorithm.RANDOM_WALK);
+        assertNull(path);
+    }
+
+    @Test
+    @DisplayName("Phase 3 Random Walk: source and destination same")
+    public void testRandomWalkSameNode() {
+        Graph g = new Graph();
+        g.addNode("a");
+
+        Path path = g.GraphSearch("a", "a", Algorithm.RANDOM_WALK);
         assertNotNull(path);
         assertEquals("a", path.toString());
     }

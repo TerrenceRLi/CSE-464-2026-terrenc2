@@ -5,6 +5,9 @@ import java.util.Scanner;
 
 public class GraphCLI {
 
+    // Standardized error message constant
+    private static final String INVALID_OPTION_MSG = "Invalid option. Please try again.";
+
     // This is the main class that the user can actually interact with the program
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -36,21 +39,7 @@ public class GraphCLI {
 
         // 2. Main operation loop
         while (true) {
-            System.out.println("\nGraph Operations:");
-            System.out.println("1 - Add a node");
-            System.out.println("2 - Add multiple nodes (comma separated)");
-            System.out.println("3 - Add an edge");
-            System.out.println("4 - Output graph to console");
-            System.out.println("5 - Output graph to DOT file");
-            System.out.println("6 - Output graph to DOT file and PNG");
-            System.out.println("7 - Output graph (toString) to file");
-            System.out.println("8 - Remove a node");
-            System.out.println("9 - Remove multiple nodes (comma separated)");
-            System.out.println("10 - Remove an edge");
-            System.out.println("11 - Search path (BFS)");
-            System.out.println("12 - Search path (DFS)");
-            System.out.println("0 - Exit");
-            System.out.print("Enter your choice: ");
+            printMenu();
 
             String op = scanner.nextLine().trim();
 
@@ -141,8 +130,8 @@ public class GraphCLI {
                         String bfsDst = scanner.nextLine().trim();
 
                         Path bfsPath = graph.GraphSearch(
-                            new Node(bfsSrc),
-                            new Node(bfsDst),
+                            bfsSrc,
+                            bfsDst,
                             Algorithm.BFS
                         );
 
@@ -160,8 +149,8 @@ public class GraphCLI {
                         String dfsDst = scanner.nextLine().trim();
 
                         Path dfsPath = graph.GraphSearch(
-                            new Node(dfsSrc),
-                            new Node(dfsDst),
+                            dfsSrc,
+                            dfsDst,
                             Algorithm.DFS
                         );
 
@@ -169,6 +158,22 @@ public class GraphCLI {
                             System.out.println("No path found.");
                         } else {
                             System.out.println("Path found: " + dfsPath);
+                        }
+                        break;
+
+                    case "13":
+                        System.out.print("Enter source node: ");
+                        String rwSrc = scanner.nextLine().trim();
+                        System.out.print("Enter destination node: ");
+                        String rwDst = scanner.nextLine().trim();
+
+                        System.out.println("random testing");
+                        Path rwPath = graph.GraphSearch(rwSrc, rwDst, Algorithm.RANDOM_WALK);
+                        
+                        if (rwPath == null) {
+                            System.out.println("No path found.");
+                        } else {
+                            System.out.println("Path found: " + rwPath);
                         }
                         break;
                         
@@ -185,5 +190,25 @@ public class GraphCLI {
                 System.err.println("Error: " + e.getMessage());
             }
         }
+    }
+
+    // Helper method to print the main menu
+    private static void printMenu() {
+        System.out.println("\nGraph Operations:");
+        System.out.println("1 - Add a node");
+        System.out.println("2 - Add multiple nodes (comma separated)");
+        System.out.println("3 - Add an edge");
+        System.out.println("4 - Output graph to console");
+        System.out.println("5 - Output graph to DOT file");
+        System.out.println("6 - Output graph to DOT file and PNG");
+        System.out.println("7 - Output graph (toString) to file");
+        System.out.println("8 - Remove a node");
+        System.out.println("9 - Remove multiple nodes (comma separated)");
+        System.out.println("10 - Remove an edge");
+        System.out.println("11 - Search path (BFS)");
+        System.out.println("12 - Search path (DFS)");
+        System.out.println("13 - Search path (Random Walk)");
+        System.out.println("0 - Exit");
+        System.out.print("Enter your choice: ");
     }
 }
