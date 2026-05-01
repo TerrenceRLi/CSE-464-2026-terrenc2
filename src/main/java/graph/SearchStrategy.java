@@ -12,7 +12,7 @@ public abstract class SearchStrategy {
         parent.put(src, null);
         storeNode(src);
         
-        while (hasNodes()) {
+        while (hasMoreNodes()) {
             String current = getNextNode();
             
             // Output required for Random Walk testing validation
