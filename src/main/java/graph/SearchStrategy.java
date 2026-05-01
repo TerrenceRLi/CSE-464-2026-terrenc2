@@ -10,10 +10,10 @@ public abstract class SearchStrategy {
         Map<String, String> parent = new HashMap<>();
         
         parent.put(src, null);
-        addNode(src);
+        storeNode(src);
         
         while (hasNodes()) {
-            String current = removeNode();
+            String current = getNextNode();
             
             // Output required for Random Walk testing validation
             System.out.println("visiting " + current); 
@@ -32,9 +32,9 @@ public abstract class SearchStrategy {
     }
 
     // Abstract methods to be implemented by subclasses for different search strategies
-    protected abstract void addNode(String node);
-    protected abstract String removeNode();
-    protected abstract boolean hasNodes();
+    protected abstract void storeNode(String node);
+    protected abstract String getNextNode();
+    protected abstract boolean hasMoreNodes();
     protected abstract void processNeighbors(List<String> neighbors, String current, Set<String> visited, Map<String, String> parent);
 
     // Helper method to reconstruct the path from src to dst using the parent map
