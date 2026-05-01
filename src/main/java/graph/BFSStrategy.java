@@ -8,17 +8,17 @@ public class BFSStrategy extends SearchStrategy {
     private Queue<String> queue = new LinkedList<>();
 
     @Override
-    protected void addNode(String node) {
+    protected void storeNode(String node) {
         queue.add(node);
     }
 
     @Override
-    protected String removeNode() {
+    protected String getNextNode() {
         return queue.remove();
     }
 
     @Override
-    protected boolean hasNodes() {
+    protected boolean hasMoreNodes() {
         return !queue.isEmpty();
     }
 
@@ -28,7 +28,7 @@ public class BFSStrategy extends SearchStrategy {
         for (String next : neighbors) {
             if (!visited.contains(next) && !queue.contains(next)) {
                 parent.put(next, current);
-                addNode(next);
+                storeNode(next);
             }
         }
     }
