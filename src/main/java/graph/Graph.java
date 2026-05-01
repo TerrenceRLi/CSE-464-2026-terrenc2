@@ -99,7 +99,7 @@ public class Graph {
 
     // Phase 2: unified search method
     // Phase 3: refine signature to take src and dst as strings
-    public Path GraphSearch(Node src, Node dst, Algorithm algo) {
+    public Path GraphSearch(String src, String dst, Algorithm algo) {
         // Return null if source or destination is null
         if (src == null || dst == null) return null;
 
