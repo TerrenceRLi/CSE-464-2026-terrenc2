@@ -5,6 +5,9 @@ import java.util.Scanner;
 
 public class GraphCLI {
 
+    // Standardized error message constant
+    private static final String INVALID_OPTION_MSG = "Invalid option. Please try again.";
+
     // This is the main class that the user can actually interact with the program
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

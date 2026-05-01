@@ -23,10 +23,8 @@ public class Graph {
 
     // Phase 1 Feature 2: add one or more Nodes
     public void addNodes(String[] labels) {
-        // no need for duplicate checks since nodes is a hashset
-        for (String label : labels) {
-            nodes.add(label);
-        }
+        // Use Java's built-in Collections API instead of a manual for-loop
+        nodes.addAll(Arrays.asList(labels));
     }
 
     // Phase 1 Feature 3: add edge
