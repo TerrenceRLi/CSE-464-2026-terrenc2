@@ -95,6 +95,16 @@ public class Graph {
         edges.remove(edge);
     }
 
+    // Get neighbors of a node
+    public List<String> getNeighbors(String srcLabel) {
+        List<String> neighbors = new ArrayList<>();
+        for (Edge e : edges) {
+            if (e.src.equals(srcLabel)) neighbors.add(e.dst);
+        }
+        Collections.sort(neighbors);
+        return neighbors;
+    }
+
     // Phase 2: unified search method
     // Phase 3: use strategy patterns
     public Path GraphSearch(String src, String dst, Algorithm algo) {
@@ -119,16 +129,6 @@ public class Graph {
 
         // Execute the chosen strategy
         return strategy.search(this, src, dst);
-    }
-    
-    // Helper: get neighbors of a node
-    public List<String> getNeighbors(String srcLabel) {
-        List<String> neighbors = new ArrayList<>();
-        for (Edge e : edges) {
-            if (e.src.equals(srcLabel)) neighbors.add(e.dst);
-        }
-        Collections.sort(neighbors);
-        return neighbors;
     }
 }
 
