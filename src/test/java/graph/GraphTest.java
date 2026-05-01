@@ -174,6 +174,68 @@ public class GraphTest {
     }
 
     @Test
+    @DisplayName("Phase 1 Node Class test")
+    public void testNodes() {
+        Node n1 = new Node("a");
+        Node n2 = new Node("b");
+        Node n3 = new Node("a");
+
+        // Basic method tests
+        assertEquals("a", n1.getLabel());
+        assertEquals("a", n1.toString());
+
+        // Inequality tests
+        assertFalse(n1.equals(null));                 // null object
+        assertFalse(n1.equals("not a node"));         // non-Node object
+        assertFalse(n1.equals(n2));                   // unequal labels
+        assertNotEquals(n1.hashCode(), n2.hashCode());
+
+        // Equality tests
+        assertTrue(n1.equals(n1));                    // same objects
+        assertTrue(n1.equals(n3));                    // same labels
+        assertEquals(n1.hashCode(), n3.hashCode());
+    }
+
+    @Test
+    @DisplayName("Phase 2 Path Class test")
+    public void testPaths() {
+        Node n1 = new Node("a");
+        Node n2 = new Node("b");
+        Node n3 = new Node("c");
+
+        List<Node> list1 = Arrays.asList(n1, n2);
+        List<Node> list2 = Arrays.asList(n1, n2);
+        List<Node> list3 = Arrays.asList(n1, n3);
+        List<Node> emptyList = new ArrayList<>();
+
+        Path p1 = new Path(list1);
+        Path p2 = new Path(list3);
+        Path p3 = new Path(list2);
+        Path pEmpty = new Path(emptyList);
+
+        // Basic method tests
+        assertEquals(list1, p1.getNodes());
+        assertEquals("a -> b", p1.toString());
+        assertEquals("", pEmpty.toString());
+
+        // Inequality tests
+        assertFalse(p1.equals(null));                 // null object
+        assertFalse(p1.equals("not a path"));         // non-Path object
+        assertFalse(p1.equals(p2));                   // unequal node lists
+        assertNotEquals(p1.hashCode(), p2.hashCode());
+
+        // Equality tests
+        assertTrue(p1.equals(p1));                    // same objects
+        assertTrue(p1.equals(p3));                    // same node lists
+        assertEquals(p1.hashCode(), p3.hashCode());
+        
+        // Immutability test: Ensure getNodes() returns a read-only list
+        assertThrows(UnsupportedOperationException.class, () -> {
+            p1.getNodes().add(new Node("d"));
+        });
+    }
+
+    @Test
     @DisplayName("Phase 2: Remove single node test")
     public void testRemoveNode() {
         Graph g = new Graph();
