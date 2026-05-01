@@ -98,13 +98,12 @@ public class Graph {
     }
 
     // Phase 2: unified search method
-    // Phase 3: refine signature to take src and dst as strings
     public Path GraphSearch(Node src, Node dst, Algorithm algo) {
         // Return null if source or destination is null
         if (src == null || dst == null) return null;
 
-        String srcLabel = src;
-        String dstLabel = dst;
+        String srcLabel = src.getLabel();
+        String dstLabel = dst.getLabel();
 
         // Return null if either node is not in the graph
         if (!nodes.contains(srcLabel) || !nodes.contains(dstLabel)) return null;
