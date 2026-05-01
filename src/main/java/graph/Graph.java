@@ -110,6 +110,9 @@ public class Graph {
             case DFS:
                 strategy = new DFSStrategy();
                 break;
+            case RANDOM_WALK:
+                strategy = new RandomWalkStrategy();
+                break;
             default:
                 throw new IllegalArgumentException("Unknown algorithm");
         }
