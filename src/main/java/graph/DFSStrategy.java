@@ -8,17 +8,17 @@ public class DFSStrategy extends SearchStrategy {
     private Stack<String> stack = new Stack<>();
 
     @Override
-    protected void addNode(String node) {
+    protected void storeNode(String node) {
         stack.push(node);
     }
 
     @Override
-    protected String removeNode() {
+    protected String getNextNode() {
         return stack.pop();
     }
 
     @Override
-    protected boolean hasNodes() {
+    protected boolean hasMoreNodes() {
         return !stack.isEmpty();
     }
 
@@ -34,7 +34,7 @@ public class DFSStrategy extends SearchStrategy {
             // Only add unvisited nodes
             if (!visited.contains(next)) {
                 parent.put(next, current);
-                addNode(next);
+                storeNode(next);
             }
         }
     }
