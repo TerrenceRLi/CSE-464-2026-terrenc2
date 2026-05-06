@@ -1,7 +1,12 @@
 graph/Path.class
 graph/GraphCLI.class
+graph/Graph$1.class
+graph/RandomWalkStrategy.class
 graph/Algorithm.class
+graph/DFSStrategy.class
 graph/Graph.class
 graph/Node.class
+graph/SearchStrategy.class
 graph/Edge.class
+graph/BFSStrategy.class
 graph/GraphParser.class
